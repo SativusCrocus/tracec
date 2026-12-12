@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="Inspect EDI 856 advance ship notices and GS1-128 scans locally. Review selected traceability findings before dispatch.">
+<title>Tracec / Traceability workspace</title>
+<link rel="stylesheet" href="web/styles.css">
+<script defer src="web/engine.js"></script>
+<script defer src="web/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<header class="top"><div class="shell nav">
+<a class="brand" href="#top" aria-label="Tracec home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 37 13v14L20 37 3 27V13Z M3 13 20 23 37 13 M20 23v14 M20 3v20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>tracec<span class="accent">.</span><small>TRACEABILITY SYSTEMS</small></span></a>
+<nav aria-label="Primary"><a href="#workspace">Workspace</a><a href="#architecture">Architecture</a><a href="#plans">Plans</a></nav>
+<div class="actions"><a class="quiet" href="https://github.com/SativusCrocus/tracec">GitHub ↗</a><button id="theme" class="button ghost" aria-pressed="false">Light mode</button></div>
+</div></header>
+<main id="top" class="shell">
+<section class="hero">
+<div><p class="eyebrow"><span class="dot"></span> LOCAL-FIRST VALIDATION / 01</p><h1>Every shipment.<br><span>Traceable by design.</span></h1><p class="lead">Inspect retailer EDI 856 ASNs and GS1-128 PTI scans before dispatch. Find lot-code, pallet-ID and barcode issues in a private, deterministic workspace.</p><div class="actions"><a class="button primary" href="#workspace">Open workspace ↓</a><button class="button ghost" id="packet">Explore evidence format</button></div><p class="micro">Selected Walmart / Kroger-oriented rules · FSMA 204 evidence workflow · No affiliation or certification</p></div>
+<div class="hero-art" aria-label="Illustrative traceability workflow"><div class="arthead"><span>TRACE / SYSTEM MAP</span><span class="accent">● LOCAL</span></div><div class="orb"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M80 22 130 51v58l-50 29-50-29V51Z M30 51l50 29 50-29 M80 80v58 M80 22v58" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="80" cy="80" r="6" fill="currentColor"/></svg><span class="tag t1">01 / ASN</span><span class="tag t2">02 / TLC</span><span class="tag t3">03 / PROOF</span></div><div class="artfoot"><span>INPUT</span><span class="track"></span><span>INSPECT</span><span class="track"></span><span>EVIDENCE</span></div></div>
+</section>
+<section id="workspace" aria-labelledby="workspaceTitle">
+<div class="sectionhead"><div><p class="eyebrow">01 / OPERATOR CONSOLE</p><h2 id="workspaceTitle">Pre-dispatch inspector</h2><p class="muted">Load a synthetic example or inspect your own file. Input remains in browser memory.</p></div><span class="local"><span class="dot"></span> No network calls by linter</span></div>
+<div class="metrics" aria-live="polite"><article><span>Validation state</span><strong id="status">Ready</strong><small id="source">No input</small></article><article><span>Blocking findings</span><strong id="errors">0</strong><small>Selected rules</small></article><article><span>Warnings</span><strong id="warnings">0</strong><small>Review recommended</small></article><article><span>Engine runtime</span><strong id="runtime">—</strong><small>Measured locally</small></article></div>
+<div class="workgrid">
+<article class="panel editor" id="dropzone">
+<div class="panelhead"><div><span class="eyebrow">01 / INPUT</span><h3>Shipment source</h3></div><span id="format" class="chip">EMPTY</span></div>
+<div class="toolbar"><button id="bad" class="button small">Mixed-pallet example</button><button id="clean" class="button small">Clean example</button><button id="scan" class="button small">PTI scan</button><label class="button small upload" for="file">Open file<input id="file" type="file" accept=".edi,.x12,.856,.txt"></label><button id="clear" class="button small ghost">Clear</button></div>
+<div class="tabs"><button id="editTab" aria-pressed="true">Raw input</button><button id="auditTab" aria-pressed="false">Segment audit</button><span id="lineCount" class="muted">0 lines</span></div>
+<div id="edit"><label for="raw" class="sr">EDI or GS1 source</label><textarea id="raw" spellcheck="false" placeholder="Paste an EDI 856 ASN or GS1-128 scan. You can also drop a text file here." maxlength="262144"></textarea></div>
+<div id="audit" class="audit" hidden tabindex="0" aria-label="Highlighted segments"></div>
+<div class="panelfoot"><span class="micro">Text only · 256 KiB max · Ctrl/⌘ + Enter to inspect</span><button id="run" class="button primary">Run inspection →</button></div>
+</article>
+<article class="panel results"><div class="panelhead"><div><span class="eyebrow">02 / INSPECTION</span><h3>Findings <span id="count" class="accent">0</span></h3></div><button id="export" class="button small" disabled>Export JSON</button></div>
+<div class="filterbar"><label for="severity" class="sr">Filter severity</label><select id="severity"><option value="ALL">All severities</option><option value="ERROR">Errors</option><option value="WARNING">Warnings</option></select><label for="search" class="sr">Search findings</label><input id="search" type="search" placeholder="Search findings"></div>
+<p id="summary" class="summary" role="status">Waiting for input.</p><div id="findings" class="findings"></div><div class="panelfoot"><span class="micro">Select a finding to jump to its segment.</span><button id="copy" class="button small ghost">Copy CLI</button></div>
+</article>
+</div>
+<article class="panel exposure"><div><p class="eyebrow">03 / SCENARIO MODE</p><h3>Potential deduction exposure</h3><p class="muted">Model a hypothetical monthly amount using your own assumptions. This is not a retailer fee schedule or guaranteed savings.</p></div><div><label for="pallets">Affected pallets / month <strong id="palletLabel">12</strong></label><input type="range" id="pallets" min="1" max="1000" value="12"><label for="fee">Assumed deduction per pallet (USD)</label><input type="number" id="fee" min="0" max="100000" value="250" step="1"></div><div class="exposuretotal"><span>Illustrative monthly exposure</span><strong id="exposure">$3,000</strong><small>Scenario only · not a prediction</small></div></article>
+</section>
+<section id="architecture" class="section"><div class="sectionhead"><div><p class="eyebrow">02 / SYSTEM ARCHITECTURE</p><h2>From source to evidence.</h2><p class="muted">The browser runs a limited linter. The separate CLI design covers evidence storage and compilation.</p></div></div>
+<div class="pipeline"><article><span>01</span><h3>Ingest</h3><p>EDI · GS1 · PDF (CLI)</p></article><i></i><article><span>02</span><h3>Inspect</h3><p>Lot &amp; pallet rules</p></article><i></i><article><span>03</span><h3>Resolve</h3><p>TLC · CTE · source</p></article><i></i><article><span>04</span><h3>Compile</h3><p>Parquet · DuckDB · ZIP</p></article></div>
+<div class="guardgrid"><article><span>G01</span><h3>Transporter exclusion</h3><p>Keep carrier roles separate from source and recipient records.</p></article><article><span>G02</span><h3>TLC source resolution</h3><p>Resolve supplier information and review missing key data elements.</p></article><article><span>G03</span><h3>Lot lineage</h3><p>Preserve upstream lot codes through warehouse aliases and repacking.</p></article><article><span>G04</span><h3>FTL classification</h3><p>Review curated Food Traceability List classifications and exemptions.</p></article></div><p class="micro">CLI capabilities are described in the repository architecture; they are not executed by this browser page. External OCR in the CLI requires separate authorization.</p><a href="ARCHITECTURE.md">Read technical architecture ↗</a>
+</section>
+<section class="section" id="plans"><div class="sectionhead"><div><p class="eyebrow">03 / ACCESS</p><h2>Start local. Scale deliberately.</h2><p class="muted">The inspector is available now; automation is a proposed plan, not an active subscription.</p></div></div>
+<div class="planGrid"><article class="panel plan"><span class="eyebrow">BROWSER / AVAILABLE</span><h3>Free inspector</h3><strong class="price">$0</strong><p>Single-file EDI and GS1 checks, line-level findings, synthetic examples and JSON report export.</p><a class="button ghost" href="#workspace">Use inspector ↑</a></article><article class="panel plan featured"><span class="eyebrow">AUTOMATION / PROPOSED</span><h3>Warehouse automation</h3><strong class="price">$299 <small>/ warehouse / month</small></strong><p>Proposed SFTP / webhook ingestion, source resolution and evidence compilation integration. Billing and onboarding are not connected.</p><button id="plan" class="button primary">Estimate plan cost →</button></article></div></section>
+</main>
+<footer class="shell footer"><div><strong>tracec<span class="accent">.</span></strong><p>Deterministic checks, transparent boundaries.</p></div><p>Not legal advice or FDA certification. Selected findings do not establish compliance, retailer acceptance or safety to dispatch.</p><a href="https://github.com/SativusCrocus/tracec">Source on GitHub ↗</a></footer>
+<dialog id="packetDialog"><div class="dialoghead"><h2>Evidence packet / format preview</h2><button class="button small" data-close>Close</button></div><p class="muted">Illustrative CLI export layout. No file is generated, no hashes are verified by this preview.</p><pre>fsma204_sortable_spreadsheet.xlsx
+csv/receiving.csv
+csv/transformation.csv
+csv/shipping.csv
+plans/traceability_plan.yaml
+plans/traceability_plan.pdf
+proofs/&lt;content-addressed evidence&gt;
+proof_manifest.json
+proof_manifest.sha256</pre><p>Review actual records and hashes before disclosure.</p></dialog>
+<dialog id="planDialog"><div class="dialoghead"><h2>Warehouse plan estimator</h2><button class="button small" data-close>Close</button></div><p class="muted">Proposed pricing only. No checkout, payment or personal data collection.</p><label for="warehouse">Warehouses</label><input id="warehouse" type="number" min="1" max="50" value="1"><p class="price" id="planTotal">$299 / month</p></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="shell">JavaScript is required for local inspection. No server processing is available.</p></noscript>
+</body></html>

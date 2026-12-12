@@ -15,7 +15,17 @@
   [Architecture](docs/ARCHITECTURE.md) · [Quickstart](#quickstart) · [Evidence packet](#evidence-packet) · [Security](#security-and-limitations)
 </div>
 
-> **Repository bootstrap:** this public repository currently contains the documentation and architecture assets. The original source tree must be imported before the installation commands below can run.
+> **Repository bootstrap:** this public repository contains the browser inspector, documentation and architecture assets. The original Python source tree must be imported before the CLI installation commands below can run.
+
+## Browser workspace
+
+A modern, dependency-free browser inspector is now included in [docs/index.html](docs/index.html). It offers dark/light themes, animated system architecture, EDI/GS1 sample inspection, file drop, searchable findings, local report export and a hypothetical deduction scenario calculator.
+
+```bash
+python3 -m http.server 8000 --directory docs
+```
+
+Open http://localhost:8000. No package install is required. See [frontend operation and limitations](docs/web/README.md). The browser is a selected-rule linter, not the Python evidence compiler. Payment and automation integrations are not active.
 
 ## Why Tracec?
 

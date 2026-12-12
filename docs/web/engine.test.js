@@ -1,0 +1,15 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {runLinter,DEMO_BAD,DEMO_CLEAN,DEMO_SCAN,computePtiVoicePickCode}=require("./engine.js");
+const bad=runLinter(DEMO_BAD);
+for(const code of ["SHIPMENT_LEVEL_LOT_BUG","CHARGEBACK_RISK_MISSING_SSCC","CHARGEBACK_RISK_MISSING_LOT"])assert(bad.findings.some(f=>f.code===code),code);
+assert.equal(runLinter(DEMO_CLEAN).findings.length,0);
+assert.equal(runLinter(DEMO_CLEAN.replace(/\n/g,"")).findings.length,0);
+assert(runLinter(DEMO_SCAN).findings.some(f=>f.code==="MISSING_FNC1_PREFIX"));
+assert(runLinter("not an ASN").findings.length>0);
+assert(runLinter("# comment").findings.length>0);
+assert(runLinter("ST*856*1~HL*1**S~").findings.some(f=>f.code==="INCOMPLETE_ASN"));
+assert(runLinter(DEMO_CLEAN.replace("000123456000000012","X000123456000000012")).findings.some(f=>f.code==="CHARGEBACK_RISK_MISSING_SSCC"));
+assert.equal(runLinter("").fileType,"EMPTY");
+assert(/^\d{4}$/.test(computePtiVoicePickCode("00012345600012","DEMO","260315")));
+console.log("Tracec browser linter assertions passed");
